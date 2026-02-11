@@ -1,0 +1,7 @@
+name: custom
+on: [push]
+jobs:
+  custom:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo unmanaged workflow file

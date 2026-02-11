@@ -1,0 +1,6 @@
+{
+  "name": "acme/node-only-no-tests",
+  "require": {
+    "php": "^8.2"
+  }
+}

@@ -1,0 +1,7 @@
+name: Existing quality
+on: [pull_request]
+jobs:
+  legacy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo legacy workflow

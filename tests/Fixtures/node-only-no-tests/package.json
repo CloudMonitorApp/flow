@@ -1,0 +1,7 @@
+{
+  "name": "node-only",
+  "private": true,
+  "scripts": {
+    "build": "echo build"
+  }
+}
