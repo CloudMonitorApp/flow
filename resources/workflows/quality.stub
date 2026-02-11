@@ -38,11 +38,11 @@ jobs:
 
       - name: Install PHP dependencies
         run: |
-          if [ "${ACT:-}" = "true" ] && [ -f .github/act/composer.json ]; then
-            COMPOSER=.github/act/composer.json composer install --no-interaction --prefer-dist
-          else
-            composer install --no-interaction --prefer-dist
+          COMPOSER_FILE="composer.json"
+          if [ "${ACT:-}" = "true" ] && [ -f ".act/composer.json" ]; then
+            COMPOSER_FILE=".act/composer.json"
           fi
+          COMPOSER="$COMPOSER_FILE" composer install --no-interaction --prefer-dist --no-progress
 
 {{test_steps}}
 {{analysis_steps}}

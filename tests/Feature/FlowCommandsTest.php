@@ -41,8 +41,10 @@ class FlowCommandsTest extends TestCase
         $this->assertStringContainsString('Run Pest', (string) $quality);
         $this->assertStringContainsString('if: ${{ env.ACT != \'true\' }}', (string) $pipeline);
         $this->assertStringContainsString('push: ${{ env.ACT != \'true\' }}', (string) $pipeline);
-        $this->assertStringContainsString('if [ "${ACT:-}" = "true" ] && [ -f .github/act/composer.json ]; then', (string) $quality);
-        $this->assertStringContainsString('if [ "${ACT:-}" = "true" ] && [ -f .github/act/composer.json ]; then', (string) $pipeline);
+        $this->assertStringContainsString('if [ "${ACT:-}" = "true" ] && [ -f ".act/composer.json" ]; then', (string) $quality);
+        $this->assertStringContainsString('if [ "${ACT:-}" = "true" ] && [ -f ".act/composer.json" ]; then', (string) $pipeline);
+        $this->assertStringContainsString('COMPOSER="$COMPOSER_FILE" composer install --no-interaction --prefer-dist --no-progress', (string) $quality);
+        $this->assertStringContainsString('COMPOSER="$COMPOSER_FILE" composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader', (string) $pipeline);
     }
 
     public function test_install_generates_act_composer_file_without_path_repositories(): void
@@ -50,10 +52,10 @@ class FlowCommandsTest extends TestCase
         $path = $this->copyFixtureToTemp('composer-path-repositories');
 
         $this->artisan('flow:install', ['--path' => $path])
-            ->expectsOutputToContain('Generated .github/act/composer.json for ACT=true runs with Composer path repositories.')
+            ->expectsOutputToContain('Generated .act/composer.json for ACT=true runs with Composer path repositories.')
             ->assertSuccessful();
 
-        $actComposerPath = $path.'/.github/act/composer.json';
+        $actComposerPath = $path.'/.act/composer.json';
         $this->assertFileExists($actComposerPath);
 
         $actComposer = json_decode((string) file_get_contents($actComposerPath), true);
@@ -148,6 +150,8 @@ class FlowCommandsTest extends TestCase
         $this->assertNotFalse($pipeline);
         $this->assertStringContainsString("php-version: '8.4'", (string) $quality);
         $this->assertStringContainsString("php-version: '8.4'", (string) $pipeline);
+        $this->assertStringContainsString('if [ "${ACT:-}" = "true" ] && [ -f ".act/composer.json" ]; then', (string) $quality);
+        $this->assertStringContainsString('if [ "${ACT:-}" = "true" ] && [ -f ".act/composer.json" ]; then', (string) $pipeline);
         $this->assertFileExists($path.'/.github/workflows/quality.yml.bak');
         $this->assertFileExists($path.'/.github/workflows/pipeline.yml.bak');
     }
@@ -211,10 +215,11 @@ class FlowCommandsTest extends TestCase
 
         $this->artisan('flow:test', ['--path' => $path, '--dry-run' => true])
             ->expectsOutputToContain('Detected Composer path repositories (packages/local-flow). act cannot see these by default.')
-            ->expectsOutputToContain('Generated .github/act/composer.json and will use it when ACT=true.')
+            ->expectsOutputToContain('Generated .act/composer.json and will use it when ACT=true.')
+            ->expectsOutputToContain('ACT=true')
             ->assertSuccessful();
 
-        $this->assertFileExists($path.'/.github/act/composer.json');
+        $this->assertFileExists($path.'/.act/composer.json');
     }
 
     public function test_flow_test_no_act_composer_flag_skips_generation(): void
@@ -225,7 +230,7 @@ class FlowCommandsTest extends TestCase
             ->expectsOutputToContain('Detected Composer path repositories (packages/local-flow). act cannot see these by default.')
             ->assertSuccessful();
 
-        $this->assertFileDoesNotExist($path.'/.github/act/composer.json');
+        $this->assertFileDoesNotExist($path.'/.act/composer.json');
     }
 
     public function test_flow_test_dry_run_prints_overridden_php_env(): void

@@ -41,7 +41,7 @@ class ActComposerFileGenerator
         $this->rewritePackageVersions($composer, 'require', $packageNames, $replacementVersion);
         $this->rewritePackageVersions($composer, 'require-dev', $packageNames, $replacementVersion);
 
-        $actComposerPath = rtrim($rootPath, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.'.github/act/composer.json';
+        $actComposerPath = rtrim($rootPath, DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.'.act/composer.json';
         $actComposerDirectory = dirname($actComposerPath);
         if (! is_dir($actComposerDirectory)) {
             mkdir($actComposerDirectory, 0777, true);

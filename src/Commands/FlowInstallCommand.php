@@ -57,7 +57,7 @@ class FlowInstallCommand extends Command
 
         if (! $dryRun && $profile->pathRepositories !== []) {
             $actComposerGenerator->generate($path, $profile->pathRepositories);
-            $this->line('Generated .github/act/composer.json for ACT=true runs with Composer path repositories.');
+            $this->line('Generated .act/composer.json for ACT=true runs with Composer path repositories.');
         }
 
         if ($dryRun) {

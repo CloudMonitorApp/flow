@@ -42,11 +42,11 @@ jobs:
 
       - name: Install production PHP dependencies
         run: |
-          if [ "${ACT:-}" = "true" ] && [ -f .github/act/composer.json ]; then
-            COMPOSER=.github/act/composer.json composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
-          else
-            composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+          COMPOSER_FILE="composer.json"
+          if [ "${ACT:-}" = "true" ] && [ -f ".act/composer.json" ]; then
+            COMPOSER_FILE=".act/composer.json"
           fi
+          COMPOSER="$COMPOSER_FILE" composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader
 
 {{node_build_steps}}
       - name: Setup Docker Buildx

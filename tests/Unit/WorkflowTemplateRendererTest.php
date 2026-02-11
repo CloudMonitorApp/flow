@@ -37,9 +37,12 @@ class WorkflowTemplateRendererTest extends TestCase
         $this->assertStringContainsString('docker/build-push-action@v6', $pipeline);
         $this->assertStringContainsString('push: ${{ env.ACT != \'true\' }}', $pipeline);
         $this->assertStringContainsString('Build frontend assets', $pipeline);
-        $this->assertStringContainsString('if [ "${ACT:-}" = "true" ] && [ -f .github/act/composer.json ]; then', $quality);
-        $this->assertStringContainsString('COMPOSER=.github/act/composer.json composer install --no-interaction --prefer-dist', $quality);
-        $this->assertStringContainsString('COMPOSER=.github/act/composer.json composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader', $pipeline);
+        $this->assertStringContainsString('COMPOSER_FILE="composer.json"', $quality);
+        $this->assertStringContainsString('if [ "${ACT:-}" = "true" ] && [ -f ".act/composer.json" ]; then', $quality);
+        $this->assertStringContainsString('COMPOSER_FILE=".act/composer.json"', $quality);
+        $this->assertStringContainsString('COMPOSER="$COMPOSER_FILE" composer install --no-interaction --prefer-dist --no-progress', $quality);
+        $this->assertStringContainsString('if [ "${ACT:-}" = "true" ] && [ -f ".act/composer.json" ]; then', $pipeline);
+        $this->assertStringContainsString('COMPOSER="$COMPOSER_FILE" composer install --no-dev --no-interaction --prefer-dist --no-progress --optimize-autoloader', $pipeline);
     }
 
     public function test_renders_without_php_tool_steps_when_not_detected(): void

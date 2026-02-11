@@ -55,7 +55,7 @@ class FlowDoctorCommand extends Command
         if ($profile->pathRepositories !== []) {
             $this->components->warn('Detected Composer path repositories. `flow:test` with act cannot access host-only paths unless mounted into the act container.');
             $this->line('Path repositories: '.implode(', ', $profile->pathRepositories));
-            $this->line('Use a VCS repository reference, or generate .github/act/composer.json for ACT=true runs.');
+            $this->line('Use a VCS repository reference, or generate .act/composer.json for ACT=true runs.');
         }
 
         $this->components->info('Doctor mode is read-only. No files were written.');

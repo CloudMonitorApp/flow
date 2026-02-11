@@ -32,7 +32,7 @@ class FlowTestCommand extends Command
         {--arch= : Container architecture passed to act (for example linux/amd64)}
         {--list : List available workflows and jobs without running}
         {--dry-run : Print the act command and environment variables without executing}
-        {--no-act-composer : Do not generate .github/act/composer.json when path repositories are detected}
+        {--no-act-composer : Do not generate .act/composer.json when path repositories are detected}
         {--prepare : Generate optional .actrc and .env.act.example files}';
 
     /**
@@ -96,7 +96,7 @@ class FlowTestCommand extends Command
             ));
 
             if (! (bool) $this->option('no-act-composer') && $this->actComposerGenerator->generate($path, $profile->pathRepositories)) {
-                $this->line('Generated .github/act/composer.json and will use it when ACT=true.');
+                $this->line('Generated .act/composer.json and will use it when ACT=true.');
             }
         }
 
