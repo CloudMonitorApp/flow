@@ -2,13 +2,18 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Engine;
+namespace CloudMonitorApp\Flow\Engine;
 
 /**
  * Detects repository tools and features for workflow generation.
  */
 class ProjectInspector
 {
+    public function __construct(
+        private readonly PhpVersionResolver $phpVersionResolver = new PhpVersionResolver(),
+    ) {
+    }
+
     /**
      * Build a profile from a repository path.
      */
@@ -35,9 +40,12 @@ class ProjectInspector
             || is_file($rootPath.'/vite.config.ts')
             || is_file($rootPath.'/vite.config.mjs')
             || is_file($rootPath.'/vite.config.cjs');
+        $phpVersionResolution = $this->phpVersionResolver->resolve($rootPath);
+        $flowPhpVersion = $phpVersionResolution->versionMinor();
 
         $workflowsDir = $rootPath.'/.github/workflows';
         $existingWorkflowFiles = $this->existingWorkflowFiles($rootPath, $workflowsDir);
+        $pathRepositories = $this->pathRepositories($composerPackages);
 
         return new ProjectProfile(
             rootPath: $rootPath,
@@ -47,12 +55,50 @@ class ProjectInspector
             hasPint: $hasPint,
             hasNode: $hasNode,
             hasVite: $hasVite,
+            flowPhpVersion: $flowPhpVersion,
+            flowPhpVersionSource: $phpVersionResolution->source,
+            flowPhpVersionWarning: $phpVersionResolution->lockMismatchWarning(),
             hasWorkflowsDir: is_dir($workflowsDir),
             hasMainBranch: $this->branchExists($rootPath, 'main'),
             hasPreviewBranch: $this->branchExists($rootPath, 'preview'),
             existingWorkflowFiles: $existingWorkflowFiles,
             targetBranches: ['main', 'preview'],
+            pathRepositories: $pathRepositories,
         );
+    }
+
+    /**
+     * @param  array<string, mixed>  $composer
+     * @return array<string>
+     */
+    private function pathRepositories(array $composer): array
+    {
+        $repositories = $composer['repositories'] ?? null;
+
+        if (! is_array($repositories)) {
+            return [];
+        }
+
+        $pathRepositories = [];
+
+        foreach ($repositories as $repository) {
+            if (! is_array($repository)) {
+                continue;
+            }
+
+            if (($repository['type'] ?? null) !== 'path') {
+                continue;
+            }
+
+            $url = $repository['url'] ?? null;
+            if (! is_string($url) || trim($url) === '') {
+                continue;
+            }
+
+            $pathRepositories[] = trim($url);
+        }
+
+        return array_values(array_unique($pathRepositories));
     }
 
     /**

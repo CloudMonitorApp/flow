@@ -1,0 +1,9 @@
+{
+  "name": "acme/php82-with-pest4",
+  "require": {
+    "php": "^8.2"
+  },
+  "require-dev": {
+    "pestphp/pest": "^4.3"
+  }
+}

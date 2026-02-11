@@ -1,0 +1,11 @@
+{
+  "name": "acme/php-platform-lock-conflict",
+  "require": {
+    "php": "^8.2"
+  },
+  "config": {
+    "platform": {
+      "php": "8.3.0"
+    }
+  }
+}

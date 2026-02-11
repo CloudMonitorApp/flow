@@ -29,7 +29,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '{{flow_php_version}}'
           coverage: none
 
       - name: Cache Composer downloads
@@ -41,7 +41,12 @@ jobs:
             composer-${{ runner.os }}-
 
       - name: Install production PHP dependencies
-        run: composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+        run: |
+          if [ "${ACT:-}" = "true" ] && [ -f .github/act/composer.json ]; then
+            COMPOSER=.github/act/composer.json composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+          else
+            composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
+          fi
 
 {{node_build_steps}}
       - name: Setup Docker Buildx

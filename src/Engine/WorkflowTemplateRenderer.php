@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Engine;
+namespace CloudMonitorApp\Flow\Engine;
 
-use Flow\LaravelFlow\Support\Flow;
+use CloudMonitorApp\Flow\Support\Flow;
 
 /**
  * Renders workflow files from package stubs and project profile.
@@ -36,6 +36,7 @@ class WorkflowTemplateRenderer
         return $this->replacePlaceholders($content, [
             '{{managed_marker}}' => Flow::MANAGED_MARKER,
             '{{trigger_branches}}' => $this->branchList($profile),
+            '{{flow_php_version}}' => $profile->flowPhpVersion,
             '{{test_steps}}' => $this->testSteps($profile),
             '{{analysis_steps}}' => $this->analysisSteps($profile),
             '{{format_steps}}' => $this->formatSteps($profile),
@@ -52,6 +53,7 @@ class WorkflowTemplateRenderer
         return $this->replacePlaceholders($content, [
             '{{managed_marker}}' => Flow::MANAGED_MARKER,
             '{{trigger_branches}}' => $this->branchList($profile),
+            '{{flow_php_version}}' => $profile->flowPhpVersion,
             '{{node_build_steps}}' => $this->nodeBuildSteps($profile),
         ]);
     }

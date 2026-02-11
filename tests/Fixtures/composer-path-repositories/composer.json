@@ -1,0 +1,17 @@
+{
+  "name": "acme/composer-path-repositories",
+  "require": {
+    "php": "^8.2",
+    "cloudmonitorapp/flow": "*"
+  },
+  "repositories": [
+    {
+      "type": "path",
+      "url": "packages/local-flow"
+    },
+    {
+      "type": "vcs",
+      "url": "https://github.com/example/shared-package.git"
+    }
+  ]
+}

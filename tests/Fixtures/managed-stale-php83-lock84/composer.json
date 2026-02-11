@@ -1,0 +1,6 @@
+{
+  "name": "acme/managed-stale-php83-lock84",
+  "require": {
+    "php": "^8.2"
+  }
+}

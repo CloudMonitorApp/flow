@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Tests\Concerns;
+namespace CloudMonitorApp\Flow\Tests\Concerns;
 
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;

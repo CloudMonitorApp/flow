@@ -2,13 +2,14 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Commands;
+namespace CloudMonitorApp\Flow\Commands;
 
-use Flow\LaravelFlow\Commands\Concerns\InteractsWithFlow;
-use Flow\LaravelFlow\Engine\ProjectProfiler;
-use Flow\LaravelFlow\Engine\WorkflowFileWriter;
-use Flow\LaravelFlow\Engine\WorkflowTemplateRenderer;
-use Flow\LaravelFlow\Engine\WriteOptions;
+use CloudMonitorApp\Flow\Commands\Concerns\InteractsWithFlow;
+use CloudMonitorApp\Flow\Engine\ProjectInspector;
+use CloudMonitorApp\Flow\Engine\WorkflowFileWriter;
+use CloudMonitorApp\Flow\Engine\WorkflowTemplateRenderer;
+use CloudMonitorApp\Flow\Engine\WriteOptions;
+use CloudMonitorApp\Flow\Testing\ActComposerFileGenerator;
 use Illuminate\Console\Command;
 
 /**
@@ -34,13 +35,13 @@ class FlowInstallCommand extends Command
     /**
      * Execute installation command.
      */
-    public function handle(ProjectProfiler $profiler, WorkflowTemplateRenderer $renderer, WorkflowFileWriter $writer): int
+    public function handle(ProjectInspector $inspector, WorkflowTemplateRenderer $renderer, WorkflowFileWriter $writer, ActComposerFileGenerator $actComposerGenerator): int
     {
         $path = (string) ($this->option('path') ?: getcwd());
         $dryRun = (bool) $this->option('dry-run');
         $force = (bool) $this->option('force');
 
-        $profile = $profiler->detect($path);
+        $profile = $inspector->detect($path);
         $this->components->info('Laravel Flow detection report');
         $this->printProfile($profile);
 
@@ -53,6 +54,11 @@ class FlowInstallCommand extends Command
         ));
 
         $this->printChanges($changes);
+
+        if (! $dryRun && $profile->pathRepositories !== []) {
+            $actComposerGenerator->generate($path, $profile->pathRepositories);
+            $this->line('Generated .github/act/composer.json for ACT=true runs with Composer path repositories.');
+        }
 
         if ($dryRun) {
             $this->components->info('Dry run complete. No files were written.');

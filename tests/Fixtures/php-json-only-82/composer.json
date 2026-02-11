@@ -1,0 +1,6 @@
+{
+  "name": "acme/php-json-only-82",
+  "require": {
+    "php": "^8.2"
+  }
+}

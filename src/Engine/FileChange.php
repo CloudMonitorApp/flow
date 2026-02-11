@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Engine;
+namespace CloudMonitorApp\Flow\Engine;
 
 /**
  * Represents one workflow file write decision.

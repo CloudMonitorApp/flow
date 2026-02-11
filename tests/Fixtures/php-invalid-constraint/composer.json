@@ -1,0 +1,6 @@
+{
+  "name": "acme/php-invalid-constraint",
+  "require": {
+    "php": "not-a-valid-constraint"
+  }
+}

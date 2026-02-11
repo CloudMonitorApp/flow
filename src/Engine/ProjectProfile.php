@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Engine;
+namespace CloudMonitorApp\Flow\Engine;
 
 /**
  * Immutable repository capability profile used by workflow generation.
@@ -12,6 +12,7 @@ class ProjectProfile
     /**
      * @param  array<string>  $existingWorkflowFiles
      * @param  array<string>  $targetBranches
+     * @param  array<string>  $pathRepositories
      */
     public function __construct(
         public readonly string $rootPath,
@@ -21,11 +22,15 @@ class ProjectProfile
         public readonly bool $hasPint,
         public readonly bool $hasNode,
         public readonly bool $hasVite,
+        public readonly string $flowPhpVersion,
+        public readonly string $flowPhpVersionSource,
+        public readonly ?string $flowPhpVersionWarning,
         public readonly bool $hasWorkflowsDir,
         public readonly bool $hasMainBranch,
         public readonly bool $hasPreviewBranch,
         public readonly array $existingWorkflowFiles = [],
         public readonly array $targetBranches = ['main', 'preview'],
+        public readonly array $pathRepositories = [],
     ) {
     }
 
@@ -52,11 +57,15 @@ class ProjectProfile
             'hasPint' => $this->hasPint,
             'hasNode' => $this->hasNode,
             'hasVite' => $this->hasVite,
+            'flowPhpVersion' => $this->flowPhpVersion,
+            'flowPhpVersionSource' => $this->flowPhpVersionSource,
+            'flowPhpVersionWarning' => $this->flowPhpVersionWarning ?? '',
             'hasWorkflowsDir' => $this->hasWorkflowsDir,
             'hasMainBranch' => $this->hasMainBranch,
             'hasPreviewBranch' => $this->hasPreviewBranch,
             'targetBranches' => $this->targetBranches,
             'existingWorkflowFiles' => $this->existingWorkflowFiles,
+            'pathRepositories' => $this->pathRepositories,
         ];
     }
 }

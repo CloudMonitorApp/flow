@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Testing;
+namespace CloudMonitorApp\Flow\Testing;
 
 /**
  * Represents the result of executing an external process.

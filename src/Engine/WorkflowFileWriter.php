@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Engine;
+namespace CloudMonitorApp\Flow\Engine;
 
-use Flow\LaravelFlow\Support\Flow;
+use CloudMonitorApp\Flow\Support\Flow;
 
 /**
  * Handles safe workflow file writes with managed file protections.
@@ -33,6 +33,10 @@ class WorkflowFileWriter
         $normalizedContent = $this->normalizeNewlines($content);
 
         if (! is_file($absolutePath)) {
+            if ($options->managedOnly && ! $options->force) {
+                return new FileChange($relativePath, 'error', 'File is not Flow-managed (missing marker) and cannot be created during update.');
+            }
+
             if ($options->dryRun) {
                 return new FileChange($relativePath, 'plan:create', 'Would create new workflow file.');
             }
@@ -52,7 +56,7 @@ class WorkflowFileWriter
         $managed = $this->isManaged($existing);
 
         if ($options->managedOnly && ! $managed && ! $options->force) {
-            return new FileChange($relativePath, 'error', 'Existing file is not Flow-managed. Use --force to overwrite.');
+            return new FileChange($relativePath, 'error', 'File is not Flow-managed (missing marker). Use --force to overwrite.');
         }
 
         if (! $options->managedOnly && ! $managed && ! $options->force) {

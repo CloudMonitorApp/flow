@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Engine;
+namespace CloudMonitorApp\Flow\Engine;
 
 /**
  * Backwards-compatible alias of the ProjectInspector.

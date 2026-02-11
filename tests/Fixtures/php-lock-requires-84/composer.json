@@ -1,0 +1,6 @@
+{
+  "name": "acme/php-lock-requires-84",
+  "require": {
+    "php": "^8.2"
+  }
+}

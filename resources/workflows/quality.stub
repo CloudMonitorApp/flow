@@ -25,7 +25,7 @@ jobs:
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '{{flow_php_version}}'
           coverage: none
 
       - name: Cache Composer downloads
@@ -37,7 +37,12 @@ jobs:
             composer-${{ runner.os }}-
 
       - name: Install PHP dependencies
-        run: composer install --no-interaction --prefer-dist
+        run: |
+          if [ "${ACT:-}" = "true" ] && [ -f .github/act/composer.json ]; then
+            COMPOSER=.github/act/composer.json composer install --no-interaction --prefer-dist
+          else
+            composer install --no-interaction --prefer-dist
+          fi
 
 {{test_steps}}
 {{analysis_steps}}

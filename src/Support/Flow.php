@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Support;
+namespace CloudMonitorApp\Flow\Support;
 
 /**
  * Shared package constants.

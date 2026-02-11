@@ -1,0 +1,12 @@
+{
+  "packages": [
+    {
+      "name": "symfony/clock",
+      "version": "v8.0.0",
+      "require": {
+        "php": ">=8.4"
+      }
+    }
+  ],
+  "packages-dev": []
+}

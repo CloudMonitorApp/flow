@@ -2,9 +2,9 @@
 
 declare(strict_types=1);
 
-namespace Flow\LaravelFlow\Tests;
+namespace CloudMonitorApp\Flow\Tests;
 
-use Flow\LaravelFlow\LaravelFlowServiceProvider;
+use CloudMonitorApp\Flow\FlowServiceProvider;
 use Orchestra\Testbench\TestCase as Orchestra;
 
 /**
@@ -20,6 +20,6 @@ abstract class TestCase extends Orchestra
      */
     protected function getPackageProviders($app): array
     {
-        return [LaravelFlowServiceProvider::class];
+        return [FlowServiceProvider::class];
     }
 }
